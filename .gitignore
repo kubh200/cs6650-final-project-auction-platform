@@ -1,0 +1,28 @@
+# Go
+/bin/
+*.test
+*.out
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Experiment output
+/results/
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
