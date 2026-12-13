@@ -1,0 +1,38 @@
+aws_region   = "us-west-2"
+project_name = "online-auction"
+environment  = "dev"
+
+# Networking
+vpc_cidr            = "10.0.0.0/16"
+public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+api_port            = 8080
+
+# DynamoDB
+dynamodb_table_name = "Auctions"
+
+# SQS
+sqs_visibility_timeout = 30
+sqs_max_receive_count  = 5
+sqs_wait_time          = 20
+
+# IAM
+use_lab_role  = true
+lab_role_name = "LabRole"
+
+# ECS image tags
+api_image_tag    = null
+worker_image_tag = null
+
+# API ECS service
+api_cpu           = 256
+api_memory        = 512
+api_desired_count = 2
+
+# Worker ECS service
+worker_cpu           = 256
+worker_memory        = 512
+worker_desired_count = 1
+
+# Worker experiment configuration
+worker_concurrency            = 4
+worker_fault_skip_delete_rate = 0
