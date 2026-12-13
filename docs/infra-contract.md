@@ -63,9 +63,12 @@ PK = AUCTION#<auction_id>
 SK = EVENT#<event_id>
 event_id
 event_type
+auction_id
 bidder_id (when applicable)
 amount_cents (when applicable)
 timestamp
+recorded_at (worker write time; used for E3 audit freshness)
+receive_count (SQS receive count of the delivery that wrote it)
 ```
 
 The worker writes an audit item with:
