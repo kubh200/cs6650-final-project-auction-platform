@@ -164,5 +164,5 @@ variable "worker_fault_skip_delete_rate" {
 variable "enable_cloudwatch_dashboard" {
   description = "Enable the CloudWatch monitoring dashboard"
   type        = bool
-  default     = false
+  default     = true
 }
