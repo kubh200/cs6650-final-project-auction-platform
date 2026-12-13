@@ -1,0 +1,4 @@
+run_id,label,replacement_seen_ms,full_recovery_ms,min_running,min_healthy,requests,completed_requests,http_2xx,http_5xx,service_network_errors,client_shutdown_cancellations,before_p95_ms,recovery_p95_ms,after_p95_ms
+20261213T200013.119446000Z,failure-recovery-r1,46185,48685,1,1,9868,9867,9867,0,0,1,89.617,92.386,87.672
+20261213T200353.848175000Z,failure-recovery-r2,47848,50376,1,1,10037,10036,10036,0,0,1,91.697,93.066,88.592
+20261213T200735.736874000Z,failure-recovery-r3,42711,48972,1,1,9897,9894,9894,0,0,3,90.836,93.491,90.672

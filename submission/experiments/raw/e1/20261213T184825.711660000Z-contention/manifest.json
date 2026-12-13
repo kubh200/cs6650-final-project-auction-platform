@@ -1,0 +1,9 @@
+{
+  "run_id": "20261213T184825.711660000Z",
+  "scenario": "contention",
+  "base_url": "http://online-auction-alb-1648158780.us-west-2.elb.amazonaws.com",
+  "auction_id": "e1-20261213T184825-711660000Z-contention",
+  "clients": 500,
+  "bids_per_client": 4,
+  "started_at": "2026-12-13T18:48:25.71166Z"
+}

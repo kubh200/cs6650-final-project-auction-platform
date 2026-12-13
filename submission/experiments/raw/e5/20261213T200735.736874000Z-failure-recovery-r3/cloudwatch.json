@@ -1,0 +1,101 @@
+{
+  "start": "2026-12-13T20:07:00Z",
+  "end": "2026-12-13T20:10:00Z",
+  "period_seconds": 60,
+  "metrics": {
+    "alb_elb_5xx": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "HTTPCode_ELB_5XX_Count",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "alb_request_count": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "RequestCount",
+      "stat": "Sum",
+      "value": 9929,
+      "points": [
+        {
+          "at": "2026-12-13T12:07:00-08:00",
+          "value": 2336
+        },
+        {
+          "at": "2026-12-13T12:08:00-08:00",
+          "value": 5999
+        },
+        {
+          "at": "2026-12-13T12:09:00-08:00",
+          "value": 1594
+        }
+      ]
+    },
+    "alb_target_5xx": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "HTTPCode_Target_5XX_Count",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "alb_target_response_max": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "TargetResponseTime",
+      "stat": "Maximum",
+      "value": 0.046215,
+      "points": [
+        {
+          "at": "2026-12-13T12:07:00-08:00",
+          "value": 0.034048
+        },
+        {
+          "at": "2026-12-13T12:08:00-08:00",
+          "value": 0.046215
+        },
+        {
+          "at": "2026-12-13T12:09:00-08:00",
+          "value": 0.037744
+        }
+      ]
+    },
+    "ecs_api_cpu": {
+      "namespace": "AWS/ECS",
+      "name": "CPUUtilization",
+      "stat": "Average",
+      "value": 7.433313524591978,
+      "points": [
+        {
+          "at": "2026-12-13T12:07:00-08:00",
+          "value": 1.8701111879199743
+        },
+        {
+          "at": "2026-12-13T12:08:00-08:00",
+          "value": 13.284737904866537
+        },
+        {
+          "at": "2026-12-13T12:09:00-08:00",
+          "value": 7.145091480989422
+        }
+      ]
+    },
+    "ecs_api_cpu_max": {
+      "namespace": "AWS/ECS",
+      "name": "CPUUtilization",
+      "stat": "Maximum",
+      "value": 41.8267936706543,
+      "points": [
+        {
+          "at": "2026-12-13T12:07:00-08:00",
+          "value": 6.033086776733398
+        },
+        {
+          "at": "2026-12-13T12:08:00-08:00",
+          "value": 41.8267936706543
+        },
+        {
+          "at": "2026-12-13T12:09:00-08:00",
+          "value": 21.358482360839844
+        }
+      ]
+    }
+  }
+}

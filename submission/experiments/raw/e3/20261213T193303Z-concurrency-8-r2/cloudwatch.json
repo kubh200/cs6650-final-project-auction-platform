@@ -1,0 +1,179 @@
+{
+  "start": "2026-12-13T19:32:00Z",
+  "end": "2026-12-13T19:35:00Z",
+  "period_seconds": 60,
+  "metrics": {
+    "ddb_conditional_check_failed": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ConditionalCheckFailedRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_consumed_wcu": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ConsumedWriteCapacityUnits",
+      "stat": "Sum",
+      "value": 12864,
+      "points": [
+        {
+          "at": "2026-12-13T11:32:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 12864
+        },
+        {
+          "at": "2026-12-13T11:34:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "ddb_putitem_latency": {
+      "namespace": "AWS/DynamoDB",
+      "name": "SuccessfulRequestLatency",
+      "stat": "Average",
+      "value": 2.711794083926361,
+      "points": [
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 2.711794083926361
+        }
+      ]
+    },
+    "ddb_throttled_requests_putitem": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ThrottledRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_throttled_requests_updateitem": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ThrottledRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_updateitem_latency": {
+      "namespace": "AWS/DynamoDB",
+      "name": "SuccessfulRequestLatency",
+      "stat": "Average",
+      "value": 4.63736937123281,
+      "points": [
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 4.63736937123281
+        }
+      ]
+    },
+    "ddb_write_throttle_events": {
+      "namespace": "AWS/DynamoDB",
+      "name": "WriteThrottleEvents",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "sqs_deleted": {
+      "namespace": "AWS/SQS",
+      "name": "NumberOfMessagesDeleted",
+      "stat": "Sum",
+      "value": 6400,
+      "points": [
+        {
+          "at": "2026-12-13T11:32:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 6400
+        },
+        {
+          "at": "2026-12-13T11:34:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_oldest_age_max_seconds": {
+      "namespace": "AWS/SQS",
+      "name": "ApproximateAgeOfOldestMessage",
+      "stat": "Maximum",
+      "value": 0,
+      "points": [
+        {
+          "at": "2026-12-13T11:32:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:34:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_received": {
+      "namespace": "AWS/SQS",
+      "name": "NumberOfMessagesReceived",
+      "stat": "Sum",
+      "value": 6400,
+      "points": [
+        {
+          "at": "2026-12-13T11:32:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 6400
+        },
+        {
+          "at": "2026-12-13T11:34:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_sent": {
+      "namespace": "AWS/SQS",
+      "name": "NumberOfMessagesSent",
+      "stat": "Sum",
+      "value": 6400,
+      "points": [
+        {
+          "at": "2026-12-13T11:32:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 6400
+        },
+        {
+          "at": "2026-12-13T11:34:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_visible_max": {
+      "namespace": "AWS/SQS",
+      "name": "ApproximateNumberOfMessagesVisible",
+      "stat": "Maximum",
+      "value": 0,
+      "points": [
+        {
+          "at": "2026-12-13T11:32:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:33:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:34:00-08:00",
+          "value": 0
+        }
+      ]
+    }
+  }
+}

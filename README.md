@@ -22,10 +22,24 @@ The final ECS task must set `STORE_BACKEND=dynamodb` and `EVENT_BACKEND=sqs`.
 The SQS worker is a separate binary (`cmd/worker`, image `Dockerfile.worker`).
 It writes one idempotent audit item per event; see `docs/worker.md`.
 
-Experiments E2-E4 (scaling, worker backlog, duplicate handling) use the Locust
+Experiments E2-E5 (scaling, worker backlog, duplicate handling, task recovery) use the Locust
 workloads in `loadtest/` and the runners in `cmd/e3-runner`, `cmd/e4-runner`
-and `experiments/e2/`; see `docs/e2-e4-experiments.md`. To run everything
+`cmd/e5-runner`, and `experiments/e2/`; see `docs/e2-e4-experiments.md` and
+`docs/e5-experiment.md`. To run everything
 against local DynamoDB and SQS emulators, see `local/README.md`.
+
+## Submission materials
+
+- [Experiments evidence index](submission/experiments/README.md)
+- [Five-page experiments report](submission/experiments/experiment-report.pdf)
+- [Per-run raw evidence](submission/experiments/raw)
+- [Compact result summaries](submission/experiments/summaries)
+- [Report charts](submission/experiments/charts)
+
+The formal AWS run contains 42 recorded trials across E1-E5. Each experimental
+configuration has three independent repetitions; the evidence index identifies
+the request logs, correctness reports, queue samples, ECS/ALB timelines, and
+CloudWatch exports used by the report.
 
 ## Run locally
 

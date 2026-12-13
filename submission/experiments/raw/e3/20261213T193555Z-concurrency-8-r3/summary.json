@@ -1,0 +1,53 @@
+{
+  "run_id": "20261213T193555Z-concurrency-8-r3",
+  "label": "concurrency-8-r3",
+  "burst_start": "2026-12-13T19:35:55.679486Z",
+  "burst_end": "2026-12-13T19:36:26.533274Z",
+  "burst_duration_ms": 30853,
+  "bids_sent": 6400,
+  "bids_accepted": 6400,
+  "bids_rejected": 0,
+  "bid_errors": 0,
+  "accepted_per_second": 207.4299596535764,
+  "api_latency": {
+    "count": 6400,
+    "mean_ms": 296.6538474999997,
+    "p50_ms": 116.059,
+    "p95_ms": 899.643,
+    "p99_ms": 1206.685,
+    "max_ms": 1724.945
+  },
+  "peak_queue_visible": 26,
+  "peak_queue_in_flight": 29,
+  "peak_queue_total": 47,
+  "peak_at": "2026-12-13T19:36:14.722247Z",
+  "queue_empty_at": "2026-12-13T19:36:36.738471Z",
+  "queue_empty_after_burst_ms": 10205,
+  "audit_records": 6400,
+  "audit_complete": true,
+  "last_recorded_at": "2026-12-13T19:36:26.752562599Z",
+  "drain_time_after_burst_ms": 219,
+  "processing_window_ms": 31073,
+  "audit_freshness": {
+    "count": 6400,
+    "mean_ms": 236.71823968750002,
+    "p50_ms": 179.193,
+    "p95_ms": 634.203,
+    "p99_ms": 941.527,
+    "max_ms": 1380.138
+  },
+  "cloudwatch": {
+    "ddb_conditional_check_failed": 0,
+    "ddb_consumed_wcu": 12864,
+    "ddb_putitem_latency": 3.0426544570822847,
+    "ddb_throttled_requests_putitem": 0,
+    "ddb_throttled_requests_updateitem": 0,
+    "ddb_updateitem_latency": 5.064460533639043,
+    "ddb_write_throttle_events": 0,
+    "sqs_deleted": 6400,
+    "sqs_oldest_age_max_seconds": 0,
+    "sqs_received": 6400,
+    "sqs_sent": 6400,
+    "sqs_visible_max": 0
+  }
+}

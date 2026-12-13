@@ -1,0 +1,4 @@
+run_id,label,passed,fault_rate,unique_events,duplicates_sent,audit_records,poison_sent,dlq_delta,drain_ms,timed_out,conditional_failures
+20261213T194218Z,fault0.2-k3-r1,True,0.2,201,150,201,5,5,165017,False,191
+20261213T194713Z,fault0.2-k3-r2,True,0.2,201,150,201,5,5,168028,False,189
+20261213T195210Z,fault0.2-k3-r3,True,0.2,201,150,201,5,5,162016,False,193

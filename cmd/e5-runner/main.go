@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/csv"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -327,6 +328,12 @@ func startLoad(ctx context.Context, wg *sync.WaitGroup, cfg config, auctions []s
 				started := time.Now()
 				request, _ := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(cfg.BaseURL, "/")+"/auctions/"+auctions[index%len(auctions)], nil)
 				response, err := client.Do(request)
+				// cancelLoad is the normal end of the measurement window. Requests
+				// interrupted by that cancellation are client shutdown artifacts,
+				// not service/network failures, so omit them from experiment data.
+				if err != nil && ctx.Err() != nil && errors.Is(err, context.Canceled) {
+					continue
+				}
 				record := requestRecord{At: at, LatencyMS: float64(time.Since(started).Microseconds()) / 1000}
 				if err != nil {
 					record.Error = err.Error()

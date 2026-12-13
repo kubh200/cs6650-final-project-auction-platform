@@ -1,0 +1,13 @@
+{
+  "generated_from": "results/",
+  "deployed_image_commit": "1ace9738b8dc",
+  "region": "us-west-2",
+  "formal_run_counts": {
+    "e1": 12,
+    "e2": 18,
+    "e3": 6,
+    "e4": 3,
+    "e5": 3
+  },
+  "repetitions_per_configuration": 3
+}

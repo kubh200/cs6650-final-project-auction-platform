@@ -1,0 +1,9 @@
+git_commit=f3a86190a933
+base_url=http://online-auction-alb-1648158780.us-west-2.elb.amazonaws.com
+tasks=1 2 4
+workloads=low high
+reps=3
+users=200
+spawn_rate=100
+duration=60s
+auction_count=1000

@@ -1,6 +1,10 @@
 package main
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"sync"
 	"testing"
 	"time"
 )
@@ -44,5 +48,33 @@ func TestBuildSummarySeparatesFailurePhases(t *testing.T) {
 	}
 	if report.BeforeFailure.Count != 1 || report.DuringRecovery.Count != 1 || report.AfterRecovery.Count != 2 {
 		t.Fatalf("unexpected phase distributions: %+v", report)
+	}
+}
+
+func TestStartLoadOmitsNormalShutdownCancellation(t *testing.T) {
+	started := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-started:
+		default:
+			close(started)
+		}
+		<-r.Context().Done()
+	}))
+	defer server.Close()
+
+	ctx, cancel := context.WithCancel(context.Background())
+	var wg sync.WaitGroup
+	records := &recorder{}
+	startLoad(ctx, &wg, config{BaseURL: server.URL, RPS: 100, Workers: 1}, []string{"auction"}, records)
+	select {
+	case <-started:
+	case <-time.After(2 * time.Second):
+		t.Fatal("load request did not start")
+	}
+	cancel()
+	wg.Wait()
+	if got := len(records.snapshot()); got != 0 {
+		t.Fatalf("recorded %d client shutdown cancellations, want 0", got)
 	}
 }

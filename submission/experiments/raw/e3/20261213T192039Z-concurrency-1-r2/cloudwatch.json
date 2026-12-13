@@ -1,0 +1,207 @@
+{
+  "start": "2026-12-13T19:19:00Z",
+  "end": "2026-12-13T19:23:00Z",
+  "period_seconds": 60,
+  "metrics": {
+    "ddb_conditional_check_failed": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ConditionalCheckFailedRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_consumed_wcu": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ConsumedWriteCapacityUnits",
+      "stat": "Sum",
+      "value": 12864,
+      "points": [
+        {
+          "at": "2026-12-13T11:19:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 6603
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 6261
+        }
+      ]
+    },
+    "ddb_putitem_latency": {
+      "namespace": "AWS/DynamoDB",
+      "name": "SuccessfulRequestLatency",
+      "stat": "Average",
+      "value": 2.762188949981974,
+      "points": [
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 2.8215878179547227
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 2.702790082009226
+        }
+      ]
+    },
+    "ddb_throttled_requests_putitem": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ThrottledRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_throttled_requests_updateitem": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ThrottledRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_updateitem_latency": {
+      "namespace": "AWS/DynamoDB",
+      "name": "SuccessfulRequestLatency",
+      "stat": "Average",
+      "value": 4.699858414717029,
+      "points": [
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 4.91920093711952
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 4.480515892314537
+        }
+      ]
+    },
+    "ddb_write_throttle_events": {
+      "namespace": "AWS/DynamoDB",
+      "name": "WriteThrottleEvents",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "sqs_deleted": {
+      "namespace": "AWS/SQS",
+      "name": "NumberOfMessagesDeleted",
+      "stat": "Sum",
+      "value": 6400,
+      "points": [
+        {
+          "at": "2026-12-13T11:19:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 2498
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 3902
+        },
+        {
+          "at": "2026-12-13T11:22:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_oldest_age_max_seconds": {
+      "namespace": "AWS/SQS",
+      "name": "ApproximateAgeOfOldestMessage",
+      "stat": "Maximum",
+      "value": 17,
+      "points": [
+        {
+          "at": "2026-12-13T11:19:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 17
+        },
+        {
+          "at": "2026-12-13T11:22:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_received": {
+      "namespace": "AWS/SQS",
+      "name": "NumberOfMessagesReceived",
+      "stat": "Sum",
+      "value": 6400,
+      "points": [
+        {
+          "at": "2026-12-13T11:19:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 2498
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 3902
+        },
+        {
+          "at": "2026-12-13T11:22:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_sent": {
+      "namespace": "AWS/SQS",
+      "name": "NumberOfMessagesSent",
+      "stat": "Sum",
+      "value": 6400,
+      "points": [
+        {
+          "at": "2026-12-13T11:19:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 4014
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 2386
+        },
+        {
+          "at": "2026-12-13T11:22:00-08:00",
+          "value": 0
+        }
+      ]
+    },
+    "sqs_visible_max": {
+      "namespace": "AWS/SQS",
+      "name": "ApproximateNumberOfMessagesVisible",
+      "stat": "Maximum",
+      "value": 1632,
+      "points": [
+        {
+          "at": "2026-12-13T11:19:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:20:00-08:00",
+          "value": 0
+        },
+        {
+          "at": "2026-12-13T11:21:00-08:00",
+          "value": 1632
+        },
+        {
+          "at": "2026-12-13T11:22:00-08:00",
+          "value": 0
+        }
+      ]
+    }
+  }
+}

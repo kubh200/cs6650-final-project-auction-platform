@@ -1,0 +1,11 @@
+{
+  "base_url": "http://online-auction-alb-1648158780.us-west-2.elb.amazonaws.com",
+  "queue_url": "https://sqs.us-west-2.amazonaws.com/491907309750/online-auction-events",
+  "table": "Auctions",
+  "label": "concurrency-8-r3",
+  "clients": 64,
+  "bids": 6400,
+  "sample_interval_ns": 1000000000,
+  "drain_timeout_ns": 900000000000,
+  "empty_samples": 3
+}

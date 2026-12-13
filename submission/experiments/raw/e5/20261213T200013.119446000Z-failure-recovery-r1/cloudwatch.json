@@ -1,0 +1,85 @@
+{
+  "start": "2026-12-13T20:00:00Z",
+  "end": "2026-12-13T20:02:00Z",
+  "period_seconds": 60,
+  "metrics": {
+    "alb_elb_5xx": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "HTTPCode_ELB_5XX_Count",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "alb_request_count": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "RequestCount",
+      "stat": "Sum",
+      "value": 9901,
+      "points": [
+        {
+          "at": "2026-12-13T12:00:00-08:00",
+          "value": 4580
+        },
+        {
+          "at": "2026-12-13T12:01:00-08:00",
+          "value": 5321
+        }
+      ]
+    },
+    "alb_target_5xx": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "HTTPCode_Target_5XX_Count",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "alb_target_response_max": {
+      "namespace": "AWS/ApplicationELB",
+      "name": "TargetResponseTime",
+      "stat": "Maximum",
+      "value": 0.059146,
+      "points": [
+        {
+          "at": "2026-12-13T12:00:00-08:00",
+          "value": 0.022434
+        },
+        {
+          "at": "2026-12-13T12:01:00-08:00",
+          "value": 0.059146
+        }
+      ]
+    },
+    "ecs_api_cpu": {
+      "namespace": "AWS/ECS",
+      "name": "CPUUtilization",
+      "stat": "Average",
+      "value": 12.06666481318987,
+      "points": [
+        {
+          "at": "2026-12-13T12:00:00-08:00",
+          "value": 10.188339812060196
+        },
+        {
+          "at": "2026-12-13T12:01:00-08:00",
+          "value": 13.944989814319547
+        }
+      ]
+    },
+    "ecs_api_cpu_max": {
+      "namespace": "AWS/ECS",
+      "name": "CPUUtilization",
+      "stat": "Maximum",
+      "value": 44.82020950317383,
+      "points": [
+        {
+          "at": "2026-12-13T12:00:00-08:00",
+          "value": 22.008628845214844
+        },
+        {
+          "at": "2026-12-13T12:01:00-08:00",
+          "value": 44.82020950317383
+        }
+      ]
+    }
+  }
+}

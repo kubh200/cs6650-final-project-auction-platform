@@ -1,0 +1,124 @@
+{
+  "start": "2026-12-13T19:05:00Z",
+  "end": "2026-12-13T19:07:00Z",
+  "period_seconds": 60,
+  "metrics": {
+    "ddb_conditional_check_failed": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ConditionalCheckFailedRequests",
+      "stat": "Sum",
+      "value": 28754,
+      "points": [
+        {
+          "at": "2026-12-13T11:05:00-08:00",
+          "value": 13257
+        },
+        {
+          "at": "2026-12-13T11:06:00-08:00",
+          "value": 15497
+        }
+      ]
+    },
+    "ddb_consumed_wcu": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ConsumedWriteCapacityUnits",
+      "stat": "Sum",
+      "value": 92064,
+      "points": [
+        {
+          "at": "2026-12-13T11:05:00-08:00",
+          "value": 45714
+        },
+        {
+          "at": "2026-12-13T11:06:00-08:00",
+          "value": 46350
+        }
+      ]
+    },
+    "ddb_putitem_latency": {
+      "namespace": "AWS/DynamoDB",
+      "name": "SuccessfulRequestLatency",
+      "stat": "Average",
+      "value": 2.6293867907260036,
+      "points": [
+        {
+          "at": "2026-12-13T11:05:00-08:00",
+          "value": 2.6262295853630246
+        },
+        {
+          "at": "2026-12-13T11:06:00-08:00",
+          "value": 2.6325439960889825
+        }
+      ]
+    },
+    "ddb_throttled_requests_putitem": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ThrottledRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_throttled_requests_updateitem": {
+      "namespace": "AWS/DynamoDB",
+      "name": "ThrottledRequests",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ddb_updateitem_latency": {
+      "namespace": "AWS/DynamoDB",
+      "name": "SuccessfulRequestLatency",
+      "stat": "Average",
+      "value": 3.7641121778016426,
+      "points": [
+        {
+          "at": "2026-12-13T11:05:00-08:00",
+          "value": 3.680950631046474
+        },
+        {
+          "at": "2026-12-13T11:06:00-08:00",
+          "value": 3.847273724556811
+        }
+      ]
+    },
+    "ddb_write_throttle_events": {
+      "namespace": "AWS/DynamoDB",
+      "name": "WriteThrottleEvents",
+      "stat": "Sum",
+      "value": 0,
+      "points": null
+    },
+    "ecs_api_cpu": {
+      "namespace": "AWS/ECS",
+      "name": "CPUUtilization",
+      "stat": "Average",
+      "value": 75.79372819264731,
+      "points": [
+        {
+          "at": "2026-12-13T11:05:00-08:00",
+          "value": 69.38833045959473
+        },
+        {
+          "at": "2026-12-13T11:06:00-08:00",
+          "value": 82.19912592569987
+        }
+      ]
+    },
+    "ecs_api_cpu_max": {
+      "namespace": "AWS/ECS",
+      "name": "CPUUtilization",
+      "stat": "Maximum",
+      "value": 100,
+      "points": [
+        {
+          "at": "2026-12-13T11:05:00-08:00",
+          "value": 100
+        },
+        {
+          "at": "2026-12-13T11:06:00-08:00",
+          "value": 99.86946868896484
+        }
+      ]
+    }
+  }
+}
