@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "auction_id": "e1b-20261213T204244-384869000Z-backoff-jitter-r3",
+  "accepted_bid_count": 19,
+  "rejected_bid_count": 954,
+  "expected_event_count": 20,
+  "audit_event_count": 20,
+  "audit_checked": true,
+  "final_price_cents": 19,
+  "final_winner_id": "client-038"
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "auction_id": "e1b-20261213T204225-326237000Z-immediate-r1",
+  "accepted_bid_count": 20,
+  "rejected_bid_count": 953,
+  "expected_event_count": 21,
+  "audit_event_count": 21,
+  "audit_checked": true,
+  "final_price_cents": 20,
+  "final_winner_id": "client-038"
+}

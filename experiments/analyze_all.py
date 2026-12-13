@@ -66,6 +66,15 @@ def load_e1() -> list[dict]:
     return rows
 
 
+def load_e1b() -> tuple[Path, list[dict]]:
+    candidates = sorted((RESULTS / "e1b").glob("*/e1b-summary.csv"))
+    if not candidates:
+        raise RuntimeError("no E1b summary found")
+    path = candidates[-1]
+    with path.open(newline="", encoding="utf-8") as handle:
+        return path.parent, list(csv.DictReader(handle))
+
+
 def load_e2() -> tuple[Path, list[dict]]:
     candidates = sorted((RESULTS / "e2").glob("*/e2-summary.csv"))
     if not candidates:
@@ -240,30 +249,32 @@ def save_report_page(pdf: PdfPages, fig, page: int) -> None:
     plt.close(fig)
 
 
-def make_report(e1: list[dict], e2: list[dict], e3: list[dict], e4: list[dict], e5: list[dict]) -> None:
+def make_report(e1: list[dict], e1b: list[dict], e2: list[dict], e3: list[dict], e4: list[dict], e5: list[dict]) -> None:
     report_path = OUT / "experiment-report.pdf"
     with PdfPages(report_path) as pdf:
         fig = plt.figure(figsize=(8.5, 11))
         page_title(fig, "Online Auction Platform — Experiments", "E1–E5 report | AWS us-west-2 | deployed image 1ace9738b8dc | 2026-12-13")
         text_block(fig, 0.84, "System and question", "A Go API uses DynamoDB conditional UpdateItem for linearizable bid/close transitions, publishes accepted transitions to SQS, and an idempotent worker writes audit records. We evaluate correctness, API scaling, asynchronous worker capacity, duplicate/failure handling, and ECS task recovery.")
-        text_block(fig, 0.68, "Method", "Every configuration was run three independent times. E1 adds three close-race runs (12 total); E2 has 3 task counts × 2 workloads × 3 repetitions (18 total). Workload clients, DynamoDB reconciliation, SQS samples, ECS/ALB timelines, and CloudWatch metrics were captured per run. Summaries report all repetitions, not a selected best run.")
+        text_block(fig, 0.68, "Method", "Every configuration was run three independent times. E1 has 12 correctness trials; E1b adds 9 retry-policy trials; E2 has 3 task counts × 2 workloads × 3 repetitions (18 total). Client histories, DynamoDB reconciliation, SQS samples, ECS/ALB timelines, and CloudWatch metrics were captured. Summaries report all repetitions, not a selected best run.")
         text_block(fig, 0.50, "Environment", "AWS ECS/Fargate behind an Application Load Balancer; DynamoDB on-demand table; standard SQS queue plus DLQ; two API tasks at baseline and one worker task. E2 temporarily uses 1/2/4 API tasks. E3 varies worker concurrency 1/8. E4 uses concurrency 4 with 20% skip-delete injection. E5 stops one of two API tasks under 100 RPS.")
-        text_block(fig, 0.30, "Overall result", f"All {len(e1)} E1 checks, {len(e4)} E4 reconciliations, and {len(e5)} E5 recovery runs passed. Across E2 there were no unexpected HTTP failures or DynamoDB throttles. Raw evidence and automation code are included in the repository.")
+        text_block(fig, 0.30, "Overall result", f"All {len(e1)} E1 checks, 9 E1b retry checks, {len(e4)} E4 reconciliations, and {len(e5)} E5 recovery runs passed. Across E2 there were no unexpected HTTP failures or DynamoDB throttles. Raw evidence and automation code are included in the repository.")
         fig.text(0.07, 0.08, textwrap.fill("Limitations: one AWS region/account, short runs, one client machine, HTTP (not TLS), on-demand DynamoDB, and three repetitions per configuration.", width=125), fontsize=8.5, color="#555555")
         save_report_page(pdf, fig, 1)
 
         fig = plt.figure(figsize=(8.5, 11))
-        page_title(fig, "E1 — Concurrent bid and close correctness")
-        text_block(fig, 0.87, "Purpose / tradeoff", "Test whether conditional writes preserve one legal final state under high contention, and whether close racing with bids prevents any successful post-close mutation. This prioritizes correctness over accepting every competing bid.")
+        page_title(fig, "E1/E1b — Correctness and retry tradeoffs")
+        text_block(fig, 0.87, "Purpose / tradeoff", "Test whether conditional writes preserve one legal final state under contention, then measure whether bounded client retries improve the fraction of clients that commit a bid and what request amplification and latency they add.")
         contention = [row for row in e1 if row["scenario"] == "contention"]
         close = [row for row in e1 if row["scenario"] == "close-race"]
-        ax = fig.add_axes([0.12, 0.45, 0.76, 0.30])
-        by_clients = sorted(set(int(row["clients"]) for row in contention))
-        accepted = [mean(contention, "accepted", lambda row, clients=clients: int(row["clients"]) == clients) for clients in by_clients]
-        ax.bar([str(value) for value in by_clients], accepted, color="#1b9e77")
-        ax.set(title="Accepted transitions under contention (mean of 3)", xlabel="Concurrent clients", ylabel="Accepted bids")
-        text_block(fig, 0.36, "Results and analysis", f"All {len(contention)} contention runs and {len(close)} close-race runs passed the checker. For every run, final auction state matched successful client responses and audit count exactly matched accepted bids plus close. Close-race runs had no successful mutation after close. Rejections are expected conditional conflicts, not lost or ambiguous successes.")
-        text_block(fig, 0.19, "Limitations", "The checker observes API responses, final DynamoDB state, and durable audits, but it is not a formal linearizability proof over arbitrary histories. Runs use one auction per trial and a single client host.")
+        labels = [row["policy"].replace("backoff-", "backoff+\n") for row in e1b]
+        colors = ["#7570b3", "#d95f02", "#1b9e77"]
+        ax1 = fig.add_axes([0.10, 0.48, 0.37, 0.28]); ax2 = fig.add_axes([0.56, 0.48, 0.37, 0.28])
+        ax1.bar(labels, [100 * float(row["success_rate_mean"]) for row in e1b], color=colors)
+        ax1.set(title="E1b clients succeeding", ylabel="Percent")
+        ax2.bar(labels, [float(row["requests_per_success_mean"]) for row in e1b], color=colors)
+        ax2.set(title="E1b request amplification", ylabel="HTTP requests / success")
+        text_block(fig, 0.38, "Results and analysis", f"All {len(contention)} contention runs, {len(close)} close-race runs, and 9 retry-policy runs passed reconciliation. No retry succeeded for 0.5% of clients. Immediate retry reached 10.2% at 87.83 requests/success; backoff+jitter reached 13.5% at 74.62 requests/success. Jitter improved the mean tradeoff, while p95 completion was 5.41s versus 5.10s for immediate retry.")
+        text_block(fig, 0.19, "Limitations", "The checker is evidence rather than a formal linearizability proof. E1b uses one hot auction, five attempts, one client host, and three repetitions; jitter success ranged from 9.5% to 21.5%, so its apparent advantage needs more runs before claiming statistical superiority.")
         save_report_page(pdf, fig, 2)
 
         fig = plt.figure(figsize=(8.5, 11))
@@ -309,7 +320,7 @@ def make_report(e1: list[dict], e2: list[dict], e3: list[dict], e4: list[dict], 
         save_report_page(pdf, fig, 5)
 
 
-def make_markdown(e1: list[dict], e2: list[dict], e3: list[dict], e4: list[dict], e5: list[dict]) -> None:
+def make_markdown(e1: list[dict], e1b: list[dict], e2: list[dict], e3: list[dict], e4: list[dict], e5: list[dict]) -> None:
     total_e2_errors = sum(int(float(row["error_rate"]) > 0) for row in e2)
     e3_c1 = [row for row in e3 if row["concurrency"] == 1]
     e3_c8 = [row for row in e3 if row["concurrency"] == 8]
@@ -322,6 +333,7 @@ This folder is the submission-facing index for experiment code, results, charts,
 | Experiment | Formal runs | Primary result |
 |---|---:|---|
 | E1 correctness | {len(e1)} | {sum(bool(row['passed']) for row in e1)}/{len(e1)} checker passes; final state, successful responses, and audit records reconciled |
+| E1b retry policy | 9 | backoff+jitter averaged {100*float(e1b[2]['success_rate_mean']):.1f}% client success and {float(e1b[2]['requests_per_success_mean']):.2f} requests/success; all 9 correctness checks passed |
 | E2 API scaling | 18 | 1→4 tasks: high 151.5→661.4 RPS, low 70.1→345.3 RPS; {total_e2_errors} configs with unexpected errors; 0 DDB throttles |
 | E3 worker capacity | {len(e3)} | concurrency 1→8 reduced mean p95 audit freshness {mean(e3_c1, 'freshness_p95_ms')/1000:.1f}s→{mean(e3_c8, 'freshness_p95_ms')/1000:.2f}s |
 | E4 idempotency/DLQ | {len(e4)} | every run: 201 unique = 201 audits despite 150 duplicates; 5/5 poison messages reached DLQ |
@@ -332,7 +344,7 @@ This folder is the submission-facing index for experiment code, results, charts,
 - Report: [experiment-report.pdf](experiment-report.pdf) (5 pages)
 - Compact machine-readable summaries: `summaries/e1.csv` through `summaries/e5.csv`
 - Charts: `charts/`
-- Per-run raw evidence: `raw/e1/` through `raw/e5/`
+- Per-run raw evidence: `raw/e1/`, `raw/e1b/`, and `raw/e2/` through `raw/e5/`
 - Experiment automation: `cmd/e1-runner`, `cmd/correctness-check`, `experiments/e2`, `cmd/e3-runner`, `cmd/e4-runner`, and `cmd/e5-runner`
 
 ## Reproduction and log policy
@@ -347,7 +359,7 @@ The raw directory contains request/operation logs, runner configuration, correct
 
 ## Limitations
 
-Results represent one AWS region/account, one load-generator host, short trials, and three repetitions. E1 is an evidence-based history checker rather than a formal proof. E5 covers a single ECS task loss, not AZ or regional failure; five client-generated `context canceled` rows at workload shutdown are classified separately from service errors. SQS counters are approximate, so E3 uses both queue depth and durable audit completion.
+Results represent one AWS region/account, one load-generator host, short trials, and three repetitions. E1 is an evidence-based history checker rather than a formal proof. E1b's backoff+jitter result varied from 9.5% to 21.5% success, so it is evidence of a promising tradeoff rather than statistical proof of superiority. E5 covers a single ECS task loss, not AZ or regional failure; five client-generated `context canceled` rows at workload shutdown are classified separately from service errors. SQS counters are approximate, so E3 uses both queue depth and durable audit completion.
 """
     (OUT / "README.md").write_text(text, encoding="utf-8")
 
@@ -355,6 +367,7 @@ Results represent one AWS region/account, one load-generator host, short trials,
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     e1 = load_e1()
+    e1b_dir, e1b = load_e1b()
     e2_dir, e2 = load_e2()
     e3 = load_e3()
     e4 = load_e4()
@@ -366,6 +379,9 @@ def main() -> None:
             raise RuntimeError(f"{label}: expected {count}, found {actual[label]}")
 
     copy_tree(RESULTS / "e1", RAW / "e1")
+    copy_tree(e1b_dir, RAW / "e1b" / e1b_dir.name)
+    shutil.copy2(e1b_dir / "e1b-retry-policy.png", OUT / "charts" / "e1b-retry-policy.png")
+    shutil.copy2(e1b_dir / "e1b-summary.csv", OUT / "summaries" / "e1b.csv")
     copy_tree(e2_dir, RAW / "e2" / e2_dir.name)
     copy_tree(RESULTS / "e3", RAW / "e3")
     copy_tree(RESULTS / "e4", RAW / "e4")
@@ -377,13 +393,13 @@ def main() -> None:
     write_csv(OUT / "summaries" / "e4.csv", e4, list(e4[0]))
     write_csv(OUT / "summaries" / "e5.csv", e5, list(e5[0]))
     make_charts(e1, e2, e3, e4, e5)
-    make_report(e1, e2, e3, e4, e5)
-    make_markdown(e1, e2, e3, e4, e5)
+    make_report(e1, e1b, e2, e3, e4, e5)
+    make_markdown(e1, e1b, e2, e3, e4, e5)
     manifest = {
         "generated_from": "results/",
         "deployed_image_commit": "1ace9738b8dc",
         "region": "us-west-2",
-        "formal_run_counts": {"e1": len(e1), "e2": 18, "e3": len(e3), "e4": len(e4), "e5": len(e5)},
+        "formal_run_counts": {"e1": len(e1), "e1b": 9, "e2": 18, "e3": len(e3), "e4": len(e4), "e5": len(e5)},
         "repetitions_per_configuration": 3,
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

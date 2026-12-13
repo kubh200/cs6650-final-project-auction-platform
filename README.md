@@ -36,7 +36,7 @@ against local DynamoDB and SQS emulators, see `local/README.md`.
 - [Compact result summaries](submission/experiments/summaries)
 - [Report charts](submission/experiments/charts)
 
-The formal AWS run contains 42 recorded trials across E1-E5. Each experimental
+The formal AWS evidence contains 51 recorded trials across E1, E1b, and E2-E5. Each experimental
 configuration has three independent repetitions; the evidence index identifies
 the request logs, correctness reports, queue samples, ECS/ALB timelines, and
 CloudWatch exports used by the report.

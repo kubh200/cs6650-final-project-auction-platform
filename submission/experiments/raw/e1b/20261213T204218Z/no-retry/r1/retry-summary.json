@@ -1,0 +1,31 @@
+{
+  "run_id": "20261213T204230.912576000Z-no-retry-r1",
+  "policy": "no-retry",
+  "repetition": 1,
+  "auction_id": "e1b-20261213T204230-912576000Z-no-retry-r1",
+  "clients": 200,
+  "max_attempts": 5,
+  "successful_clients": 1,
+  "success_rate": 0.005,
+  "starved_clients": 199,
+  "bid_attempts": 200,
+  "retry_reads": 0,
+  "conflicts": 199,
+  "unexpected_errors": 0,
+  "attempts_per_success": 200,
+  "requests_per_success": 200,
+  "client_completion_latency_ms": {
+    "count": 200,
+    "mean_ms": 435.69034500000015,
+    "p50_ms": 521.624,
+    "p95_ms": 677.681,
+    "p99_ms": 723.038,
+    "max_ms": 723.388
+  },
+  "correctness_passed": true,
+  "accepted_bids": 1,
+  "audit_events": 2,
+  "final_price_cents": 1,
+  "started_at": "2026-12-13T20:42:30.912576Z",
+  "completed_at": "2026-12-13T20:42:31.970995Z"
+}

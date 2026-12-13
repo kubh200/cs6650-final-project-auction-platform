@@ -1,0 +1,13 @@
+{
+  "backoff_base": "10ms",
+  "backoff_cap": "200ms",
+  "base_url": "http://online-auction-alb-1648158780.us-west-2.elb.amazonaws.com",
+  "clients": 200,
+  "experiment": "E1b Retry Policy Under Bid Contention",
+  "max_attempts": 5,
+  "region": "us-west-2",
+  "repetitions": 3,
+  "seed": 6650,
+  "started_at": "2026-12-13T20:42:19.370969Z",
+  "table": "Auctions"
+}

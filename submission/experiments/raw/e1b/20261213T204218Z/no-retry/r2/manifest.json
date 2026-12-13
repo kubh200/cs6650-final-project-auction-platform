@@ -1,0 +1,9 @@
+{
+  "run_id": "20261213T204231.971267000Z-no-retry-r2",
+  "scenario": "retry-no-retry",
+  "base_url": "http://online-auction-alb-1648158780.us-west-2.elb.amazonaws.com",
+  "auction_id": "e1b-20261213T204231-971267000Z-no-retry-r2",
+  "clients": 200,
+  "bids_per_client": 5,
+  "started_at": "2026-12-13T20:42:31.971267Z"
+}

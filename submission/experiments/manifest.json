@@ -4,6 +4,7 @@
   "region": "us-west-2",
   "formal_run_counts": {
     "e1": 12,
+    "e1b": 9,
     "e2": 18,
     "e3": 6,
     "e4": 3,

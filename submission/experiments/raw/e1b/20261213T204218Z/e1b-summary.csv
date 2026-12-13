@@ -1,0 +1,4 @@
+policy,repetitions,success_rate_mean,success_rate_min,success_rate_max,requests_per_success_mean,completion_p95_ms_mean,conflicts_mean,all_correct
+no-retry,3,0.005,0.005,0.005,200.0,707.9123333333333,199.0,True
+immediate,3,0.10166666666666667,0.085,0.12,87.8255,5097.843666666667,955.0,True
+backoff-jitter,3,0.135,0.095,0.215,74.6234,5409.667,942.6666666666666,True
