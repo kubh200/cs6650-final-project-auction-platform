@@ -1,4 +1,4 @@
-.PHONY: fmt test run build integration e1 e1-check docker-build \
+.PHONY: fmt test run build integration e1 e1-check e1b docker-build \
 	run-worker build-worker docker-build-worker local-up local-down e2 e3 e4 e5
 
 fmt:
@@ -32,6 +32,11 @@ e1:
 e1-check:
 	@test -n "$(RESULTS_DIR)" || (echo "RESULTS_DIR is required" && exit 1)
 	go run ./cmd/correctness-check -results-dir $(RESULTS_DIR)
+
+e1b:
+	@test -n "$(BASE_URL)" || (echo "BASE_URL is required" && exit 1)
+	@test -n "$(AUCTIONS_TABLE)" || (echo "AUCTIONS_TABLE is required" && exit 1)
+	BASE_URL=$(BASE_URL) AUCTIONS_TABLE=$(AUCTIONS_TABLE) ./experiments/e1b/run_e1b.sh
 
 docker-build:
 	docker build -t auction-api:local .

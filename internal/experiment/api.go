@@ -42,13 +42,7 @@ type Result struct {
 }
 
 func (c *APIClient) CreateAuction(ctx context.Context, auctionID string, minIncrementCents int64, endTime time.Time) error {
-	result, err := c.do(ctx, http.MethodPost, "/auctions", map[string]any{
-		"auction_id":           auctionID,
-		"seller_id":            "experiment-runner",
-		"starting_price_cents": int64(0),
-		"min_increment_cents":  minIncrementCents,
-		"end_time":             endTime.UTC(),
-	})
+	result, err := c.CreateAuctionResult(ctx, auctionID, minIncrementCents, endTime)
 	if err != nil {
 		return err
 	}
@@ -56,6 +50,18 @@ func (c *APIClient) CreateAuction(ctx context.Context, auctionID string, minIncr
 		return fmt.Errorf("create auction %s: HTTP %d %s", auctionID, result.Status, result.ErrorCode)
 	}
 	return nil
+}
+
+// CreateAuctionResult creates an auction while preserving the response details
+// needed by correctness experiment logs.
+func (c *APIClient) CreateAuctionResult(ctx context.Context, auctionID string, minIncrementCents int64, endTime time.Time) (Result, error) {
+	return c.do(ctx, http.MethodPost, "/auctions", map[string]any{
+		"auction_id":           auctionID,
+		"seller_id":            "experiment-runner",
+		"starting_price_cents": int64(0),
+		"min_increment_cents":  minIncrementCents,
+		"end_time":             endTime.UTC(),
+	})
 }
 
 func (c *APIClient) PlaceBid(ctx context.Context, auctionID, bidderID string, amountCents int64) (Result, error) {
@@ -67,6 +73,11 @@ func (c *APIClient) PlaceBid(ctx context.Context, auctionID, bidderID string, am
 
 func (c *APIClient) Close(ctx context.Context, auctionID string) (Result, error) {
 	return c.do(ctx, http.MethodPost, "/auctions/"+auctionID+"/close", nil)
+}
+
+// GetAuction returns the current auction state.
+func (c *APIClient) GetAuction(ctx context.Context, auctionID string) (Result, error) {
+	return c.do(ctx, http.MethodGet, "/auctions/"+auctionID, nil)
 }
 
 func (c *APIClient) do(ctx context.Context, method, path string, body any) (Result, error) {
