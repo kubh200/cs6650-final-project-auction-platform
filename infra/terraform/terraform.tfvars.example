@@ -38,4 +38,4 @@ worker_concurrency            = 4
 worker_fault_skip_delete_rate = 0
 
 # Monitoring configuration
-enable_cloudwatch_dashboard = True
+enable_cloudwatch_dashboard = true
