@@ -107,3 +107,8 @@ output "worker_task_definition_arn" {
   description = "ARN of the worker task definition"
   value       = one(aws_ecs_task_definition.worker[*].arn)
 }
+
+output "cloudwatch_dashboard_name" {
+  description = "Name of the CloudWatch monitoring dashboard"
+  value       = one(aws_cloudwatch_dashboard.main[*].dashboard_name)
+}

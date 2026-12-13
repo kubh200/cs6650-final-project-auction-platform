@@ -160,3 +160,9 @@ variable "worker_fault_skip_delete_rate" {
     error_message = "Fault skip delete rate must be between 0 and 1."
   }
 }
+
+variable "enable_cloudwatch_dashboard" {
+  description = "Enable the CloudWatch monitoring dashboard"
+  type        = bool
+  default     = false
+}
