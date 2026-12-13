@@ -1,4 +1,5 @@
-.PHONY: fmt test run build integration e1 e1-check docker-build
+.PHONY: fmt test run build integration e1 e1-check docker-build \
+	run-worker build-worker docker-build-worker local-up local-down e2 e3 e4
 
 fmt:
 	gofmt -w $$(find cmd internal -name '*.go')
@@ -12,6 +13,13 @@ run:
 build:
 	mkdir -p bin
 	CGO_ENABLED=0 go build -o bin/api ./cmd/api
+
+run-worker:
+	go run ./cmd/worker
+
+build-worker:
+	mkdir -p bin
+	CGO_ENABLED=0 go build -o bin/worker ./cmd/worker
 
 integration:
 	@test -n "$(BASE_URL)" || (echo "BASE_URL is required" && exit 1)
@@ -27,3 +35,26 @@ e1-check:
 
 docker-build:
 	docker build -t auction-api:local .
+
+docker-build-worker:
+	docker build -f Dockerfile.worker -t auction-worker:local .
+
+# Local DynamoDB + SQS emulators (see local/README.md).
+local-up:
+	./local/setup.sh
+
+local-down:
+	docker compose -f local/docker-compose.yml down
+
+# Experiments E2-E4 (see docs/e2-e4-experiments.md).
+e2:
+	@test -n "$(BASE_URL)" || (echo "BASE_URL is required" && exit 1)
+	BASE_URL=$(BASE_URL) ./experiments/e2/run_e2.sh
+
+e3:
+	@test -n "$(BASE_URL)" || (echo "BASE_URL is required" && exit 1)
+	go run ./cmd/e3-runner -base-url $(BASE_URL) -label $(or $(LABEL),unlabeled)
+
+e4:
+	@test -n "$(BASE_URL)" || (echo "BASE_URL is required" && exit 1)
+	go run ./cmd/e4-runner -base-url $(BASE_URL)
