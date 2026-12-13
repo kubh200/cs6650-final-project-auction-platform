@@ -70,6 +70,7 @@ curl -X POST http://localhost:8080/auctions/demo-auction/bids \
 - [Infrastructure contract](docs/infra-contract.md)
 - [Integration checklist](docs/integration-checklist.md)
 - [E1 experiment guide](docs/e1-experiment.md)
+- [E5 failure-recovery experiment](docs/e5-experiment.md)
 - [Deployment runbook](docs/runbooks/deploy.md)
 - [Teardown runbook](docs/runbooks/teardown.md)
 

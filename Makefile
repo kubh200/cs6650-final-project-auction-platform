@@ -1,5 +1,5 @@
 .PHONY: fmt test run build integration e1 e1-check docker-build \
-	run-worker build-worker docker-build-worker local-up local-down e2 e3 e4
+	run-worker build-worker docker-build-worker local-up local-down e2 e3 e4 e5
 
 fmt:
 	gofmt -w $$(find cmd internal -name '*.go')
@@ -58,3 +58,13 @@ e3:
 e4:
 	@test -n "$(BASE_URL)" || (echo "BASE_URL is required" && exit 1)
 	go run ./cmd/e4-runner -base-url $(BASE_URL)
+
+e5:
+	@test -n "$(BASE_URL)" || (echo "BASE_URL is required" && exit 1)
+	@test -n "$(TARGET_GROUP_ARN)" || (echo "TARGET_GROUP_ARN is required" && exit 1)
+	@test -n "$(ALB_ARN)" || (echo "ALB_ARN is required" && exit 1)
+	GIT_COMMIT=$$(git rev-parse HEAD) go run ./cmd/e5-runner \
+		-base-url $(BASE_URL) \
+		-target-group-arn $(TARGET_GROUP_ARN) \
+		-load-balancer-arn $(ALB_ARN) \
+		-label $(or $(LABEL),failure-recovery)
